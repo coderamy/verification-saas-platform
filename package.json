@@ -1,0 +1,30 @@
+{
+    "name": "email-verification-platform",
+    "version": "1.0.0",
+    "private": true,
+    "workspaces": [
+        "packages/backend/*",
+        "packages/frontend/*"
+    ],
+    "scripts": {
+        "start:dev": "docker-compose up",
+        "start:prod": "docker-compose -f docker-compose.prod.yml up",
+        "build": "npm run build --workspaces",
+        "test": "npm run test --workspaces",
+        "migration:run": "npm run migration:run --workspaces",
+        "clean": "rm -rf node_modules packages/*/*/node_modules packages/*/*/dist",
+        "deploy": "./scripts/deploy.sh"
+    },
+    "dependencies": {
+        "@nestjs/jwt": "^11.0.2",
+        "@types/compression": "^1.8.1"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "@types/uuid": "^10.0.0",
+        "nodemon": "^3.0.0",
+        "typescript": "^5.0.0"
+    }
+
+
+}
