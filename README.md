@@ -10,7 +10,6 @@ A scalable email verification service built with microservices architecture, fea
 - **Real-time Progress**: Live verification progress tracking
 - **Microservices Architecture**: Scalable backend with API Gateway pattern
 - **Monitoring**: Prometheus metrics and Grafana dashboards
-- **Queue Processing**: BullMQ for asynchronous task processing
 - **Circuit Breaker**: Fault tolerance with circuit breaker pattern
 - **Rate Limiting**: Redis-based rate limiting
 
@@ -33,10 +32,10 @@ A scalable email verification service built with microservices architecture, fea
          │
     ┌────┴────┬──────────┬──────────────┐
     ▼         ▼          ▼              ▼
-┌───────┐ ┌───────┐ ┌────────┐   ┌─────────┐
-│ Auth  │ │Verification│ │ Billing │   │ Worker │
-│ :5001 │ │ :5002   │ │ :5003  │   │ :5004  │
-└───────┘ └───────┘ └────────┘   └─────────┘
+┌───────┐ ┌───────┐ ┌────────┐   
+│ Auth  │ │Verification│ │ Billing 
+│ :5001 │ │ :5002   │ │ :5003  │   
+└───────┘ └───────┘ └────────┘   
     │         │          │              │
     └─────────┴──────────┴──────────────┘
          │
